@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Favorite Person 💕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ffcfe1;
+            --lavender: #e6d5ff;
+            --cream: #fff9f2;
+            --peach: #ffd8c9;
+            --light-pink: #ffe6ee;
+            --text-dark: #5a4a4a;
+            --text-light: #8a7a7a;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 50%, var(--peach) 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+
+        /* Memory Section */
+        .memories {
+            padding: 100px 0;
+            background-color: var(--light-pink);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+            opacity: 0;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .memory-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .memory-card i {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 20px;
+        }
+
+        .memory-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Interactive Surprise */
+        .surprise {
+            padding: 100px 0;
+            background-color: var(--cream);
+            text-align: center;
+        }
+
+        .surprise-box {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--pink) 100%);
+            border-radius: 25px;
+            padding: 60px 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+        }
+
+        .surprise-btn {
+            background-color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hidden-message {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            display: none;
+        }
+
+        /* Slider Section */
+        .slider-section {
+            padding: 100px 0;
+            background-color: var(--peach);
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.8s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 60px 40px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .slide i {
+            font-size: 3.5rem;
+            color: var(--lavender);
+            margin-bottom: 30px;
+        }
+
+        .slide p {
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        /* Final Message */
+        .final-message {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glowing-text {
+            font-size: 2.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: var(--pink);
+            font-size: 20px;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .glowing-text {
+                font-size: 2rem;
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .memory-card {
+                padding: 20px;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide p {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .surprise-box {
+                padding: 40px 20px;
+            }
+            
+            .glowing-text {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--text-dark);
+            color: var(--cream);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <h1>To My Dream Person hahah 💕</h1>
+            <p>Hi Sheee in a world full of temporary things shee, you are a permanent feeling. This is a little something to remind you how incredibly special you are to me.</p>
+            <i class="fas fa-chevron-down" style="font-size: 2rem; color: var(--text-light); animation: float 2s infinite;"></i>
+        </div>
+    </section>
+
+    <!-- Memory Section -->
+    <section class="memories">
+        <div class="container">
+            <h2 class="section-title">Why You're So Special</h2>
+            <div class="cards-container">
+                <div class="memory-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Your Kind Heart</h3>
+                    <p>You have the most genuine and caring heart I've ever known but dragon usahay haha joke. Your compassion touches everyone around you.</p>
+                </div>
+                <div class="memory-card">
+                    <i class="fas fa-laugh-beam"></i>
+                    <h3>Your Laughter</h3>
+                    <p>Your laughter is my favorite sound. It can light up the darkest days and make everything feel better.</p>
+                </div>
+                <div class="memory-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Unwavering Support</h3>
+                    <p>Hi maam shee i'm here as always supporting you hahaahha dont afraid to fall in love again im here char haha.</p>
+                </div>
+                <div class="memory-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Incredible Strength</h3>
+                    <p>Your resilience inspires me every day. You face challenges with grace and courage.</p>
+                </div>
+                <div class="memory-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Radiant Positivity</h3>
+                    <p>You bring sunshine wherever you go. Your optimistic outlook is truly contagious.</p>
+                </div>
+                <div class="memory-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>One of a Kind</h3>
+                    <p>You're truly one in a million - a rare and beautiful soul that I'm so grateful to have in my life char hahah pero bitaw you're
+                        so pretty and cuttiiieeeee ana sila libre lang mangarap maong you are my dream hahaha.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Surprise -->
+    <section class="surprise">
+        <div class="container">
+            <div class="surprise-box">
+                <h2 class="section-title">A Little Surprise</h2>
+                <button class="surprise-btn" id="surprise-btn">Click for a Special Message</button>
+                <div class="hidden-message" id="hidden-message">
+                    "Hello langga char hahahah bitaw shee d jd ko ma pul.an sig samok nimo hahaha unta okay raka nga akoy mo samok nimo haha"<br><br>
+                    I'm so grateful to have you my shee hahah basin diay diba e crush back ko nimo hahahah naa rako as always shee mopalagut nimo
+                    hahah bitaw dont be shy nga mo sulti sa mga problems nimo im here as always i like you so much shee yieeee hahaahha
+                    basin diay soon diba hahaha soon soon soon pa gyud hahahah gaan ko nimog chance to love you charr hahaha bitaw god bless You
+                    as always shee may god guide you 💖.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider Section -->
+    <section class="slider-section">
+        <div class="container">
+            <h2 class="section-title">Thoughts of You</h2>
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"kawatan guro ka sa una sheee kay na kuha man nimo akong heart yiee hahah.'"</p>
+                    </div>
+                    <div class="slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"its better jasmine imong name she without jas hahahah."</p>
+                    </div>
+                    <div class="slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"I love Gold but A is silent hahahahha eme."</p>
+                    </div>
+                    <div class="slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"How to train your dragon hahahha"</p>
+                    </div>
+                </div>
+                <div class="slider-nav" id="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <footer>
+        <div class="container">
+            <p>Made by Benjoh </p>
+            <p></p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating hearts animation
+        function createHearts() {
+            const heroBg = document.getElementById('hero-bg');
+            const colors = ['#ffcfe1', '#e6d5ff', '#ffd8c9'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random properties
+                const size = Math.random() * 25 + 10;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 5 + 5;
+                const animationDelay = Math.random() * 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Apply styles
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.color = color;
+                heart.style.animation = `float ${animationDuration}s ease-in-out infinite`;
+                heart.style.animationDelay = `${animationDelay}s`;
+                
+                heroBg.appendChild(heart);
+            }
+        }
+
+        // Scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.section-title, .memory-card, .surprise-box, .slider-container, #glowing-text');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                    
+                    // Add staggered animation for memory cards
+                    if (element.classList.contains('memory-card')) {
+                        const index = Array.from(document.querySelectorAll('.memory-card')).indexOf(element);
+                        element.style.transitionDelay = `${index * 0.1}s`;
+                    }
+                }
+            });
+        }
+
+        // Interactive surprise button
+        function setupSurpriseButton() {
+            const surpriseBtn = document.getElementById('surprise-btn');
+            const hiddenMessage = document.getElementById('hidden-message');
+            
+            surpriseBtn.addEventListener('click', function() {
+                hiddenMessage.style.display = 'block';
+                
+                // Trigger animation after display change
+                setTimeout(() => {
+                    hiddenMessage.style.opacity = '1';
+                    hiddenMessage.style.transform = 'translateY(0)';
+                }, 10);
+                
+                // Change button text
+                surpriseBtn.textContent = "You're Amazing! 💖";
+                surpriseBtn.style.pointerEvents = 'none';
+                
+                // Add floating hearts around the button
+                for (let i = 0; i < 15; i++) {
+                    createFloatingHeart(surpriseBtn.parentElement);
+                }
+            });
+        }
+
+        // Create floating hearts for surprise
+        function createFloatingHeart(container) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            
+            // Random properties
+            const size = Math.random() * 20 + 10;
+            const startX = Math.random() * 100;
+            const animationDuration = Math.random() * 3 + 2;
+            const color = '#ffcfe1';
+            
+            // Apply styles
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${startX}%`;
+            heart.style.top = '80%';
+            heart.style.color = color;
+            heart.style.position = 'absolute';
+            heart.style.zIndex = '10';
+            
+            container.appendChild(heart);
+            
+            // Animate heart
+            const keyframes = [
+                { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                { transform: `translate(${Math.random() * 100 - 50}px, -150px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ];
+            
+            const timing = {
+                duration: animationDuration * 1000,
+                iterations: 1,
+                fill: 'forwards'
+            };
+            
+            heart.animate(keyframes, timing);
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                heart.remove();
+            }, animationDuration * 1000);
+        }
+
+        // Slider functionality
+        function setupSlider() {
+            const slider = document.getElementById('slider');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            const slideCount = document.querySelectorAll('.slide').length;
+            
+            // Auto slide every 5 seconds
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateSlider();
+            }, 5000);
+            
+            // Dot click events
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlider();
+                });
+            });
+            
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Glowing text animation
+        function animateGlowingText() {
+            const glowingText = document.getElementById('glowing-text');
+            setInterval(() => {
+                glowingText.style.animation = 'glow 3s ease-in-out';
+                setTimeout(() => {
+                    glowingText.style.animation = '';
+                }, 3000);
+            }, 8000);
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            setupSurpriseButton();
+            setupSlider();
+            animateGlowingText();
+            
+            // Initial check for scroll animations
+            checkScroll();
+            
+            // Check for scroll animations on scroll
+            window.addEventListener('scroll', checkScroll);
+            
+            // Add smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
